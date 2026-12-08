@@ -188,8 +188,8 @@ final class SignInTest extends FunctionalTestCase
     public function testAKeyEmbeddedInTheHeaderIsNeverFollowed(): void
     {
         $this->assertForgeryRefused(static function (string $claims): string {
-            $attacker = JWKFactory::createRSAKey(2048, ['alg' => 'RS256', 'use' => 'sig']);
-            $jws = new JWSBuilder(new AlgorithmManager([new RS256()]))->create()->withPayload($claims)
+            $attacker = new JWKFactory()->rsa(2048, ['alg' => 'RS256', 'use' => 'sig']);
+            $jws = new JWSBuilder(new AlgorithmManager([new RS256()]))->withPayload($claims)
                 ->addSignature($attacker, ['alg' => 'RS256', 'jwk' => $attacker->toPublic()->jsonSerialize(), 'jku' => 'https://evil.example.test/keys'])
                 ->build();
 
