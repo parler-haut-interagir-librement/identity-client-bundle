@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=fc56cc69122d46de3ca647253c4d97c44bfd4869426162ba46ef7018b2d063e1 -->
+<!-- phil-dev source-sha256=2564fe6fc62ffdf53a703970ca0dc0368d502c56602c8053eeaeb6417596fab2 -->
 # phil/identity-client-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/identity-client-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/identity-client-bundle)
 
 **Connectez les utilisateurs d'une application Symfony par n'importe quel fournisseur OpenID Connect, de façon
 renforcée.**
@@ -78,7 +80,7 @@ Un lien vers `/oidc/start?return_to=/account` connecte l'utilisateur et le mène
 
 ## Prérequis
 
-PHP 8.5 ou plus récent avec `ext-sodium` et `ext-uri` ; le bundle et les composants de sécurité de Symfony 8.2, le
+PHP 8.5 ou plus récent avec `ext-sodium` et `ext-uri` ; le bundle et les composants de sécurité de Symfony 8.2.2, le
 framework bundle, le client HTTP, le cache, l'horloge et le verrou ; `web-token/jwt-library` 4.2.10, sur lequel tourne
 l'authentificateur `oidc_login`.
 Les comptes SAML exigent `phil/saml-sp-bundle`.

@@ -1,5 +1,7 @@
 # phil/identity-client-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/identity-client-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/identity-client-bundle)
+
 **Sign the users of a Symfony application in through any OpenID Connect provider, hardened.**
 
 phil/identity-client-bundle configures the `oidc_login` authenticator of Symfony from one block of configuration. It
@@ -74,7 +76,7 @@ A link to `/oidc/start?return_to=/account` signs the user in and lands on the ac
 
 ## Requirements
 
-PHP 8.5 or later with `ext-sodium` and `ext-uri`; Symfony 8.2's security bundle and components, framework bundle, HTTP
+PHP 8.5 or later with `ext-sodium` and `ext-uri`; Symfony 8.2.2's security bundle and components, framework bundle, HTTP
 client, cache, clock and lock; `web-token/jwt-library` 4.2.10, which the `oidc_login` authenticator runs on.
 The SAML accounts need `phil/saml-sp-bundle`.
 

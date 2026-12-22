@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=0d430d69e47c9c91d7bff2ead4541ee33b027e09ac3614ddbea3b8f0cd79db75 -->
+<!-- phil-dev source-sha256=c6c81c7622cdb59fa15cfac65ec760ab992f9b61e33b392db8bf6237240f97c6 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `phil/identity-client-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.5-alpha - 2026-12-22
+
+### Sécurité
+
+- Refuse `phil/saml-sp-bundle` avant la 0.2 quand il est installé : la 0.2.0-alpha, publiée avec cette version, est une
+  version de sécurité, qui n'accepte une demande de déconnexion SAML qu'une fois. Les dépendances de développement
+  exigent cette version et `phil/saml-sp` 0.2, et aucune version antérieure.
 
 ## 0.3.4-alpha - 2026-12-16
 
