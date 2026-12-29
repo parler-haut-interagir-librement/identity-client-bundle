@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=873173617317203b8a872a3c66eb94507ebf32fa66a8a0f53d86f92641583333 -->
+<!-- phil-dev source-sha256=0a34d80b01779cd3b4e2dd27fc176e869fb0085e88b185cfc619cc33d05fad47 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,29 @@
 Tous les changements notables de `phil/identity-client-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2026-12-29
+
+### Sécurité
+
+- **Rupture** : une connexion dont la revendication `act` (RFC 8693) nomme quelqu'un qui agit pour l'utilisateur est
+  refusée par défaut, avant l'appel à l'approvisionneur, et journalisée comme avertissement. Elle était acceptée, et
+  rien ne montrait que ce n'était pas l'utilisateur qui se connectait. La revendication est lue dans le jeton
+  d'identité, et dans la réponse du point d'accès UserInfo quand les revendications en viennent. Activez
+  `delegation.enabled` pour accepter ces connexions.
+- Une session prend fin quand son jeton d'identité renouvelé nomme un autre acteur que celui qui s'est connecté.
+
+### Ajouté
+
+- `delegation.enabled` : accepte une connexion où quelqu'un agit pour l'utilisateur. Le journal dit alors qui s'est
+  connecté au nom de qui, `UserSignedIn` gagne `actor`, et le jeton de sécurité garde `phil_identity_client_actor` et
+  `phil_identity_client_actor_issuer`. Voir [Agir pour quelqu'un d'autre](doc/fr/delegation.md).
+- `LocalSessionEndReason::DelegationRefused`.
+
+### Corrigé
+
+- Le défi de la RFC 9470 qu'un script reçoit à la place d'une redirection porte `Vary: Accept`, pour qu'un cache garde
+  les deux réponses à part.
 
 ## 0.4.0-alpha - 2026-12-26
 

@@ -6,6 +6,28 @@ All notable changes to `phil/identity-client-bundle` will be documented in this 
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.5.0-alpha - 2026-12-29
+
+### Security
+
+- **Breaking**: a sign-in whose `act` claim (RFC 8693) names someone acting for the user is refused by default, before
+  the provisioner is called, and logged as a warning. It was accepted, and nothing showed that the user was not the one
+  signing in. The claim is read in the ID token, and in the answer of the UserInfo endpoint when the claims come from
+  there. Turn `delegation.enabled` on to accept these sign-ins.
+- A session ends when its renewed ID token names an actor other than the one who signed in.
+
+### Added
+
+- `delegation.enabled`: accepts a sign-in in which someone acts for the user. The log then says who signed in on whose
+  behalf, `UserSignedIn` gains `actor`, and the security token keeps `phil_identity_client_actor` and
+  `phil_identity_client_actor_issuer`. See [Acting for someone else](doc/delegation.md).
+- `LocalSessionEndReason::DelegationRefused`.
+
+### Fixed
+
+- The challenge of RFC 9470 a script gets in place of a redirect carries `Vary: Accept`, so that a cache keeps the two
+  answers apart.
+
 ## 0.4.0-alpha - 2026-12-26
 
 ### Changed
